@@ -1,0 +1,19 @@
+name: Keep Active
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Keep Active
+        run: |
+          date >> active.txt
+          git config user.name "Bot"
+          git config user.email "bot@bot.com"
+          git add active.txt
+          git commit -m "I am alive"
+          git push
